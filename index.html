@@ -1,536 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Issue Tracker Portal</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --border: #cbd5e1;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding: 2rem; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        
-        /* Views management */
-        .view { display: none; }
-        .view.active { display: block; }
-        
-        header { margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; }
-        h1 { font-size: 1.75rem; color: #0f172a; }
-        
-        .sync-panel { background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-        .sync-panel h3 { font-size: 0.9rem; color: #1e40af; width: 100%; margin-bottom: 0.25rem; }
-        
-        .user-badge { background: #e2e8f0; color: #334155; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
-        .change-name-btn { background: none; border: none; color: var(--primary); text-decoration: underline; font-size: 0.8rem; cursor: pointer; padding: 0; font-weight: normal; }
-        
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .card h2 { font-size: 1.2rem; margin-bottom: 1.25rem; color: #334155; }
-        
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: #475569; }
-        .form-control { width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; background: #fff; }
-        .form-control:focus { outline: 2px solid var(--primary); }
-        
-        /* Paste container styling */
-        .paste-area { min-height: 120px; border: 1px dashed var(--border); border-radius: 6px; padding: 0.65rem; background: #fff; cursor: text; overflow-y: auto; outline: none; }
-        .paste-area:focus { border-color: var(--primary); outline: 2px solid #dbeafe; }
-        .paste-placeholder { color: #94a3b8; pointer-events: none; margin-bottom: 0.5rem; font-size: 0.9rem; }
-        
-        .img-preview-container { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
-        .img-preview-wrapper { position: relative; border: 1px solid var(--border); border-radius: 4px; padding: 2px; background: #fff; }
-        .img-preview-wrapper img { max-width: 100px; max-height: 100px; display: block; border-radius: 2px; }
-        .remove-img-btn { position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; cursor: pointer; }
-        
-        button { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 500; cursor: pointer; transition: background 0.2s; font-size: 0.95rem; }
-        button:hover { background: var(--primary-hover); }
-        .btn-secondary { background: #64748b; }
-        .btn-secondary:hover { background: #475569; }
-        .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
-        .btn-outline:hover { background: #f0f5ff; }
-        
-        .table-container { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
-        th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-        th { background: #f1f5f9; font-weight: 600; color: #475569; }
-        
-        .issue-text { margin-bottom: 0.5rem; white-space: pre-wrap; word-break: break-word; }
-        .thumb-img { max-width: 50px; max-height: 50px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; display: block; margin-top: 0.25rem; }
-        
-        /* Lightbox CSS */
-        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; }
-        .lightbox.active { display: flex; }
-        .lightbox-content { max-width: 90%; max-height: 90%; position: relative; }
-        .lightbox-content img { max-width: 100%; max-height: 90vh; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-        .lightbox-close { position: absolute; top: -40px; right: 0; color: white; font-size: 2rem; cursor: pointer; background: none; border: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Issue Tracker Portal</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e293b;background:#f8fafc;--blue:#2563eb;--border:#cbd5e1}*{box-sizing:border-box}body{margin:0;padding:24px}.container{max-width:1200px;margin:auto}header,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:1.65rem;margin:0;color:#0f172a}.subtle{color:#64748b;font-size:.9rem;margin-top:4px}.card{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 1px 3px #0000000c;margin-bottom:20px}.toolbar{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px}.toolbar h2{width:100%;font-size:.95rem;color:#1e40af;margin:0}.toolbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.user-badge,.connection{padding:6px 10px;border-radius:6px;background:#e2e8f0;font-size:.85rem}.connection{background:#fef3c7;color:#92400e}.connection.connected{background:#dcfce7;color:#166534}.connection.error{background:#fee2e2;color:#991b1b}button,select,input{font:inherit}button{border:0;border-radius:6px;padding:9px 14px;background:var(--blue);color:white;cursor:pointer}button:hover{background:#1d4ed8}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#64748b}.outline{background:white;color:var(--blue);border:1px solid var(--blue)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group{margin-bottom:14px}.form-group label{display:block;font-size:.85rem;font-weight:650;margin-bottom:6px;color:#475569}.control{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;background:white}.control:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}textarea.control{min-height:120px;resize:vertical}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:800px}th,td{padding:11px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{background:#f1f5f9;color:#475569;font-size:.85rem}td{font-size:.9rem}.description{white-space:pre-wrap;overflow-wrap:anywhere;max-width:420px}.status-select{padding:6px;border:1px solid var(--border);border-radius:5px;background:white}.image-input{display:block;margin-top:8px}.thumb{width:52px;height:52px;object-fit:cover;border:1px solid var(--border);border-radius:5px;cursor:pointer;margin:5px 5px 0 0}.notice{padding:12px;border-radius:6px;background:#f1f5f9;color:#475569;margin:10px 0}.empty{text-align:center;color:#64748b;padding:30px}.hidden{display:none!important}.lightbox{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:24px;z-index:5}.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:90vh}.lightbox button{position:absolute;top:15px;right:20px;font-size:1.5rem;background:transparent}@media(max-width:650px){body{padding:14px}.card{padding:15px}.form-grid{grid-template-columns:1fr}h1{font-size:1.35rem}}
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <div id="dashboardView" class="view active">
-        <header>
-            <div>
-                <h1>Team Issue Tracker Portal</h1>
-                <p style="color: #64748b; font-size: 0.9rem; margin-top: 0.25rem;">Move out of WhatsApp into structural logs</p>
-            </div>
-            <div>
-                <button onclick="switchView('createView')">➕ Create Issue</button>
-            </div>
-        </header>
-
-        <div class="sync-panel">
-            <h3>Portal Controls</h3>
-            <button class="btn-outline" onclick="exportToCSV()">📊 Export Data to CSV</button>
-            <div class="file-input-wrapper" style="position: relative; overflow: hidden; display: inline-block;">
-                <button class="btn-secondary">⬆️ Load Team CSV/Log</button>
-                <input type="file" id="importFile" accept=".json,.csv" onchange="importData(event)" style="position: absolute; left: 0; top: 0; opacity: 0; font-size: 100px; cursor: pointer;">
-            </div>
-            <div style="margin-left: auto; display: flex; align-items: center; gap: 0.75rem;">
-                <span class="user-badge">
-                    👤 Username: <span id="usernameDisplay">Detecting...</span>
-                </span>
-                <button class="change-name-btn" onclick="promptChangeName()">Change Name</button>
-            </div>
-        </div>
-
-        <main class="card" style="padding: 1rem 0;">
-            <h2 style="padding: 0 1.5rem 1rem 1.5rem; border-bottom: 1px solid var(--border);">Active Tickets Log</h2>
-            <div class="table-container">
-                <table id="ticketsTable">
-                    <thead>
-                        <tr>
-                            <th>Ticket ID</th>
-                            <th>Stage</th>
-                            <th>Book / Chapter</th>
-                            <th>Issue Description</th>
-                            <th>Created By</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ticketBody"></tbody>
-                </table>
-            </div>
-        </main>
-    </div>
-
-    <div id="createView" class="view">
-        <header>
-            <div>
-                <h1>Log New Issue</h1>
-                <p style="color: #64748b; font-size: 0.9rem; margin-top: 0.25rem;">Fill in the structural fields below</p>
-            </div>
-            <div>
-                <button class="btn-secondary" onclick="switchView('dashboardView')">← Back to Dashboard</button>
-            </div>
-        </header>
-
-        <div style="max-width: 600px; margin: 0 auto;">
-            <aside class="card">
-                <form id="issueForm" onsubmit="createTicket(event)">
-                    <div class="form-group">
-                        <label>Stage</label>
-                        <select id="stage" class="form-control" required>
-                            <option value="First Proof">First Proof</option>
-                            <option value="Revises">Revises</option>
-                            <option value="Finals">Finals</option>
-                        </select>
-                    </div>
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div class="form-group">
-                            <label>Book</label>
-                            <input type="text" id="book" class="form-control" placeholder="e.g. Science" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Chapter</label>
-                            <input type="text" id="chapter" class="form-control" placeholder="e.g. Ch 3" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Issue Description & Screenshots</label>
-                        <div class="paste-placeholder">Click inside the field below to type text or press Ctrl+V / Cmd+V to paste your clipboard screenshots.</div>
-                        <div id="issueTextContainer" class="paste-area" contenteditable="true"></div>
-                        <div id="imgPreviewContainer" class="img-preview-container"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Status</label>
-                        <select id="status" class="form-control" required>
-                            <option value="To Do">To Do</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Done">Done</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" style="background: #f8fafc; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border);">
-                        <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">Stamping Identity:</span>
-                        <span id="formUserDisplay" style="font-size: 0.9rem; font-weight: bold; color: var(--primary); margin-left: 0.5rem;">...</span>
-                    </div>
-
-                    <button type="submit" style="width: 100%; padding: 0.8rem; font-size: 1rem; margin-top: 0.5rem;">Generate Ticket</button>
-                </form>
-            </aside>
-        </div>
-    </div>
-</div>
-
-<div id="imageLightbox" class="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-content" onclick="event.stopPropagation()">
-        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-        <img id="lightboxTarget" src="" alt="Enlarged Screenshot View">
-    </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-    // Replace with your Firebase project config
-const firebaseConfig = {
-  apiKey: "AIzaSyAPGu3340OizGr1X3q9hO85K6Hb3ZhQcSo", // Replace with the API key you found
-  authDomain: "sts-git.firebaseapp.com",
-  projectId: "sts-git",
-  storageBucket: "sts-git.firebasestorage.app", // Use "sts-git.appspot.com" if created before Sept 2024
-  messagingSenderId: "786606023414",
-  appId: "YOUR_WEB_APP_ID" // Unique to your registered Web App
-};
-
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
-    let state = {
-        nextId: 1,
-        tickets: [],
-        currentUsername: ""
+  <main class="container">
+    <header>
+      <div><h1>Team Issue Tracker Portal</h1><p class="subtle">Shared live ticket log for your team</p></div>
+      <button id="newTicketButton" type="button">＋ Create issue</button>
+    </header>
+    <section class="toolbar" aria-label="Portal controls">
+      <h2>Portal controls</h2>
+      <button id="exportButton" class="outline" type="button">Export CSV</button>
+      <div class="toolbar-right"><span id="connection" class="connection">Connecting to shared portal…</span><span class="user-badge">👤 <span id="usernameDisplay">Loading…</span></span><button id="changeNameButton" class="outline" type="button">Change name</button></div>
+    </section>
+    <section id="formCard" class="card hidden">
+      <div class="toolbar"><div><h2>Create a shared ticket</h2><p class="subtle">Tickets are visible to everyone with access to this portal.</p></div><button id="cancelButton" class="secondary" type="button">Back to tickets</button></div>
+      <form id="issueForm">
+        <div class="form-group"><label for="stage">Stage</label><select id="stage" class="control" required><option>First Proof</option><option>Revises</option><option>Finals</option></select></div>
+        <div class="form-grid"><div class="form-group"><label for="book">Book</label><input id="book" class="control" maxlength="120" required placeholder="e.g. Science"></div><div class="form-group"><label for="chapter">Chapter</label><input id="chapter" class="control" maxlength="120" required placeholder="e.g. Chapter 3"></div></div>
+        <div class="form-group"><label for="issue">Issue description</label><textarea id="issue" class="control" maxlength="5000" required placeholder="Describe the issue…"></textarea><label for="images" class="subtle">Optional screenshots (compressed before upload)</label><input id="images" class="image-input" type="file" accept="image/*" multiple></div>
+        <div class="form-group"><label for="createdBy">Created by</label><input id="createdBy" class="control" maxlength="80" required></div>
+        <button id="submitButton" type="submit">Create ticket</button>
+      </form>
+      <p id="formMessage" class="notice hidden" role="status"></p>
+    </section>
+    <section class="card">
+      <div class="toolbar" style="background:transparent;border:0;padding:0"><div><h2>Team tickets</h2><p class="subtle">Updates from other computers appear automatically.</p></div></div>
+      <div id="pageMessage" class="notice hidden" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>Ticket ID</th><th>Stage</th><th>Book / Chapter</th><th>Issue</th><th>Created by</th><th>Status</th></tr></thead><tbody id="ticketBody"><tr><td class="empty" colspan="6">Connecting…</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><button id="closeLightbox" type="button" aria-label="Close">×</button><img id="lightboxImage" alt="Ticket screenshot"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    // Replace appId with the Web App ID shown in Firebase Console > Project settings > Your apps.
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPGu3340OizGr1X3q9hO85K6Hb3ZhQcSo",
+      authDomain: "sts-git.firebaseapp.com",
+      projectId: "sts-git",
+      storageBucket: "sts-git.firebasestorage.app",
+      messagingSenderId: "786606023414",
+      appId: "YOUR_WEB_APP_ID"
     };
+    const $ = id => document.getElementById(id);
+    let db;
+    let currentUser = localStorage.getItem('teamTrackerUser') || '';
+    let tickets = [];
+    let unsubscribeTickets = null;
+    const validStatuses = ['To Do', 'In Progress', 'Done'];
 
-    let currentFormImages = [];
-
-    function initUserIdentity() {
-        let storedUser = localStorage.getItem('teamTrackerUser');
-        if (!storedUser || storedUser.startsWith("User-PC-")) {
-            let prompted = prompt("Please enter your name/username for the 'Created By' stamp:", "");
-            if (prompted && prompted.trim().length > 0) {
-                storedUser = prompted.trim();
-            } else {
-                storedUser = "User-" + Math.floor(1000 + Math.random() * 9000);
-            }
-            localStorage.setItem('teamTrackerUser', storedUser);
-        }
-        state.currentUsername = storedUser;
-        document.getElementById('usernameDisplay').innerText = storedUser;
-        document.getElementById('formUserDisplay').innerText = storedUser;
+    function setConnection(text, kind = '') {
+      const el = $('connection'); el.textContent = text; el.className = `connection ${kind}`;
     }
+    function setMessage(id, text) { const el = $(id); el.textContent = text; el.classList.remove('hidden'); }
+    function setUser(name) { currentUser = name.trim(); localStorage.setItem('teamTrackerUser', currentUser); $('usernameDisplay').textContent = currentUser; $('createdBy').value = currentUser; }
+    function changeName() { const name = prompt('Name shown on tickets:', currentUser); if (name && name.trim()) setUser(name); }
+    function showForm(show) { $('formCard').classList.toggle('hidden', !show); if (show) $('book').focus(); }
 
-    function promptChangeName() {
-        let oldName = localStorage.getItem('teamTrackerUser') || "";
-        let newName = prompt("Change your username stamp to:", oldName);
-        if (newName && newName.trim().length > 0) {
-            localStorage.setItem('teamTrackerUser', newName.trim());
-            state.currentUsername = newName.trim();
-            document.getElementById('usernameDisplay').innerText = newName.trim();
-            document.getElementById('formUserDisplay').innerText = newName.trim();
-        }
-    }
-
-    function switchView(viewId) {
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById(viewId).classList.add('active');
-
-        if (viewId === 'createView') {
-            currentFormImages = [];
-            document.getElementById('issueTextContainer').innerHTML = "";
-            document.getElementById('imgPreviewContainer').innerHTML = "";
-        }
-    }
-
-    document.getElementById('issueTextContainer').addEventListener('paste', function(e) {
-        const items = (e.clipboardData || e.originalEvent.clipboardData).items;
-        for (let i = 0; i < items.length; i++) {
-            if (items[i].type.indexOf('image') !== -1) {
-                e.preventDefault();
-                const blob = items[i].getAsFile();
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const base64Data = event.target.result;
-                    currentFormImages.push(base64Data);
-                    renderFormImagePreviews();
-                };
-                reader.readAsDataURL(blob);
-            }
-        }
-    });
-
-    function renderFormImagePreviews() {
-        const container = document.getElementById('imgPreviewContainer');
-        container.innerHTML = "";
-        currentFormImages.forEach((imgSrc, index) => {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'img-preview-wrapper';
-            wrapper.innerHTML = `
-                <img src="${imgSrc}">
-                <button type="button" class="remove-img-btn" onclick="removeFormImage(${index})">&times;</button>
-            `;
-            container.appendChild(wrapper);
-        });
-    }
-
-    function removeFormImage(index) {
-        currentFormImages.splice(index, 1);
-        renderFormImagePreviews();
-    }
-
-    function recalculateNextId() {
-        let maxNum = 0;
-        state.tickets.forEach(ticket => {
-            const match = String(ticket.id || '').match(/(\d+)/);
-            if (match) {
-                const val = Number(match[1]);
-                if (val > maxNum) maxNum = val;
-            }
-        });
-        state.nextId = maxNum + 1;
+    // Create a small JPEG data URL so screenshots fit safely within Firestore document limits.
+    async function compressImage(file) {
+      if (!file.type.startsWith('image/')) throw new Error(`${file.name} is not an image.`);
+      if (file.size > 10 * 1024 * 1024) throw new Error(`${file.name} is over 10 MB.`);
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+      const data = canvas.toDataURL('image/jpeg', 0.72);
+      if (data.length > 700000) throw new Error(`${file.name} is still too large after compression; use a smaller screenshot.`);
+      return data;
     }
 
     function renderTickets() {
-        const tbody = document.getElementById('ticketBody');
-        tbody.innerHTML = '';
+      const body = $('ticketBody'); body.replaceChildren();
+      if (!tickets.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 6; cell.className = 'empty'; cell.textContent = 'No tickets yet. Create the first issue.'; return; }
+      for (const ticket of tickets) {
+        const row = body.insertRow();
+        const id = row.insertCell(); id.textContent = ticket.id; id.style.fontWeight = '700'; id.style.color = 'var(--blue)';
+        row.insertCell().textContent = ticket.stage;
+        const location = row.insertCell(); location.textContent = `${ticket.book} / ${ticket.chapter}`;
+        const desc = row.insertCell(); const text = document.createElement('div'); text.className = 'description'; text.textContent = ticket.issue || ''; desc.append(text);
+        if (Array.isArray(ticket.images)) for (const src of ticket.images) { if (typeof src !== 'string' || !src.startsWith('data:image/')) continue; const img = document.createElement('img'); img.src = src; img.alt = 'Ticket screenshot'; img.className = 'thumb'; img.addEventListener('click', () => { $('lightboxImage').src = src; $('lightbox').classList.add('open'); }); desc.append(img); }
+        row.insertCell().textContent = ticket.createdBy || 'Unknown';
+        const statusCell = row.insertCell(), select = document.createElement('select'); select.className = 'status-select';
+        for (const value of validStatuses) { const option = document.createElement('option'); option.value = value; option.textContent = value; option.selected = ticket.status === value; select.append(option); }
+        select.addEventListener('change', () => updateStatus(ticket.id, select.value, select)); statusCell.append(select);
+      }
+    }
 
-        if (!state.tickets || state.tickets.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b; padding: 2rem;">No active logs found. Create a ticket to populate row columns.</td></tr>`;
-            return;
-        }
+    async function updateStatus(ticketId, status, select) {
+      select.disabled = true;
+      try { await db.collection('tickets').doc(ticketId).update({ status, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+      catch (error) { console.error(error); setMessage('pageMessage', `Could not update ${ticketId}. Check Firestore rules and your connection.`); }
+      finally { select.disabled = false; }
+    }
 
-        state.tickets.forEach(t => {
-            const row = document.createElement('tr');
-            let imagesHtml = '';
-            if (t.images && t.images.length > 0) {
-                imagesHtml = '<div style="display:flex; gap: 4px; flex-wrap: wrap; margin-top: 4px;">';
-                t.images.forEach(img => {
-                    imagesHtml += `<img src="${img}" class="thumb-img" onclick="openLightbox('${img}')">`;
-                });
-                imagesHtml += '</div>';
-            }
-
-            row.innerHTML = `
-                <td style="font-weight: 600; color: var(--primary);">${t.id}</td>
-                <td><span style="font-weight: 500;">${t.stage}</span></td>
-                <td><small style="color: #64748b;">${t.book}</small><br><strong>${t.chapter}</strong></td>
-                <td>
-                    <div class="issue-text">${t.issue || ""}</div>
-                    ${imagesHtml}
-                </td>
-                <td><strong>${t.createdBy || "System User"}</strong></td>
-                <td>
-                    <select onchange="updateStatus('${t.id}', this.value)" style="padding: 0.35rem; border-radius: 4px; font-size: 0.85rem;">
-                        <option value="To Do" ${t.status === 'To Do' ? 'selected' : ''}>To Do</option>
-                        <option value="In Progress" ${t.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                        <option value="Done" ${t.status === 'Done' ? 'selected' : ''}>Done</option>
-                    </select>
-                </td>
-                <td>
-                    <button style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background: #ef4444;" onclick="deleteTicket('${t.id}')">Remove</button>
-                </td>
-            `;
-            tbody.appendChild(row);
+    async function createTicket(event) {
+      event.preventDefault();
+      const button = $('submitButton'); button.disabled = true; $('formMessage').classList.add('hidden');
+      try {
+        const selectedImages = [...$('images').files];
+        if (selectedImages.length > 3) throw new Error('Choose no more than 3 screenshots per ticket.');
+        const images = await Promise.all(selectedImages.map(compressImage));
+        const ref = await db.collection('tickets').add({
+          stage: $('stage').value, book: $('book').value.trim(), chapter: $('chapter').value.trim(),
+          issue: $('issue').value.trim(), images, createdBy: currentUser || 'Team member',
+          status: 'To Do', createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+        $('issueForm').reset(); setUser(currentUser); showForm(false);
+        setMessage('pageMessage', `Ticket ${ref.id} created. It is now shared with the team.`);
+      } catch (error) { console.error(error); setMessage('formMessage', error.message || 'Could not create ticket. Check the connection and Firestore rules.'); }
+      finally { button.disabled = false; }
     }
 
-    function listenForTickets() {
-        db.collection('tickets')
-            .orderBy('createdAt', 'desc')
-            .onSnapshot(snapshot => {
-                state.tickets = [];
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    state.tickets.push({
-                        id: doc.id,
-                        stage: data.stage || '',
-                        book: data.book || '',
-                        chapter: data.chapter || '',
-                        issue: data.issue || '',
-                        images: Array.isArray(data.images) ? data.images : [],
-                        createdBy: data.createdBy || 'Unknown User',
-                        status: data.status || 'To Do',
-                        createdAt: data.createdAt || null
-                    });
-                });
-                recalculateNextId();
-                renderTickets();
-            }, error => {
-                console.error('Firebase error:', error);
-                alert('Unable to connect to Firebase. Please check your Firebase config and Firestore rules.');
-            });
+    function exportCSV() {
+      if (!tickets.length) { setMessage('pageMessage', 'There are no tickets to export yet.'); return; }
+      const fields = ['Ticket ID','Stage','Book','Chapter','Issue Description','Created By','Status','Screenshots'];
+      const quote = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+      const rows = [fields.map(quote).join(','), ...tickets.map(t => [t.id,t.stage,t.book,t.chapter,t.issue,t.createdBy,t.status,(t.images || []).length].map(quote).join(','))];
+      const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+      const link = document.createElement('a'); link.href = url; link.download = `tickets-${new Date().toISOString().slice(0,10)}.csv`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function toTicketId() {
-        return `TK-${String(state.nextId).padStart(3, '0')}`;
+    function startSharedPortal() {
+      try {
+        if (!firebaseConfig.appId || firebaseConfig.appId === 'YOUR_WEB_APP_ID') throw new Error('Add your Firebase Web App ID in index.html before starting the portal.');
+        firebase.initializeApp(firebaseConfig); db = firebase.firestore();
+        firebase.auth().signInAnonymously().then(() => {
+          setConnection('Connected · live sync', 'connected');
+          unsubscribeTickets = db.collection('tickets').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+            tickets = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })); renderTickets();
+          }, error => { console.error(error); setConnection('Sync unavailable', 'error'); setMessage('pageMessage', 'Live ticket sync failed. Check the Firestore rules and database index/configuration.'); });
+        }).catch(error => { console.error(error); setConnection('Sign-in unavailable', 'error'); setMessage('pageMessage', 'Enable Anonymous sign-in in Firebase Authentication, then reload the portal.'); });
+      } catch (error) { setConnection('Setup required', 'error'); setMessage('pageMessage', error.message); $('ticketBody').innerHTML = '<tr><td class="empty" colspan="6">Complete Firebase setup to enable shared tickets.</td></tr>'; }
     }
 
-    function createTicket(e) {
-        e.preventDefault();
-
-        const ticketId = toTicketId();
-        const issueDescription = document.getElementById('issueTextContainer').innerText || '';
-
-        const newTicket = {
-            id: ticketId,
-            stage: document.getElementById('stage').value,
-            book: document.getElementById('book').value,
-            chapter: document.getElementById('chapter').value,
-            issue: issueDescription,
-            images: [...currentFormImages],
-            createdBy: state.currentUsername || 'Unknown User',
-            status: document.getElementById('status').value,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-
-        db.collection('tickets').doc(ticketId).set(newTicket)
-            .then(() => {
-                document.getElementById('issueForm').reset();
-                switchView('dashboardView');
-                currentFormImages = [];
-                renderFormImagePreviews();
-                state.nextId += 1;
-            })
-            .catch(error => {
-                console.error('Create ticket error:', error);
-                alert('Ticket could not be saved to Firebase. Check Firestore permissions.');
-            });
-    }
-
-    function updateStatus(ticketId, newStatus) {
-        db.collection('tickets').doc(ticketId).update({
-            status: newStatus,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }).catch(error => {
-            console.error('Update error:', error);
-            alert('Could not update status in Firebase.');
-        });
-    }
-
-    function deleteTicket(ticketId) {
-        if (confirm(`Are you sure you want to completely clear log record ${ticketId}?`)) {
-            db.collection('tickets').doc(ticketId).delete().catch(error => {
-                console.error('Delete error:', error);
-                alert('Could not delete ticket from Firebase.');
-            });
-        }
-    }
-
-    function exportToCSV() {
-        if (!state.tickets || state.tickets.length === 0) {
-            alert('No data available to export yet.');
-            return;
-        }
-
-        let csvContent = '\uFEFF';
-        csvContent += 'Ticket ID,Stage,Book,Chapter,Issue Description,Created By,Status,Has Screenshots\r\n';
-
-        state.tickets.forEach(t => {
-            let cleanIssue = (t.issue || '').replace(/"/g, '""');
-            let cleanCreatedBy = (t.createdBy || '').replace(/"/g, '""');
-            let cleanStage = (t.stage || '').replace(/"/g, '""');
-            let cleanBook = (t.book || '').replace(/"/g, '""');
-            let cleanChapter = (t.chapter || '').replace(/"/g, '""');
-            let hasPics = (t.images && t.images.length > 0) ? 'YES' : 'NO';
-
-            csvContent += `"${t.id}","${cleanStage}","${cleanBook}","${cleanChapter}","${cleanIssue}","${cleanCreatedBy}","${t.status}","${hasPics}"\r\n`;
-        });
-
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const downloadAnchor = document.createElement('a');
-        downloadAnchor.setAttribute('href', url);
-        downloadAnchor.setAttribute('download', `issues_export_${new Date().toISOString().slice(0,10)}.csv`);
-        document.body.appendChild(downloadAnchor);
-        downloadAnchor.click();
-        document.body.removeChild(downloadAnchor);
-    }
-
-    function importData(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            try {
-                const imported = JSON.parse(e.target.result);
-                if (Array.isArray(imported)) {
-                    imported.forEach(ticket => {
-                        const ticketId = ticket.id || `TK-${String(state.nextId).padStart(3, '0')}`;
-                        db.collection('tickets').doc(ticketId).set({
-                            id: ticketId,
-                            stage: ticket.stage || 'First Proof',
-                            book: ticket.book || '',
-                            chapter: ticket.chapter || '',
-                            issue: ticket.issue || '',
-                            images: Array.isArray(ticket.images) ? ticket.images : [],
-                            createdBy: ticket.createdBy || state.currentUsername,
-                            status: ticket.status || 'To Do',
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        }).catch(err => console.error('Import save error:', err));
-                        state.nextId += 1;
-                    });
-                    alert('Imported records were queued to Firebase.');
-                    return;
-                }
-
-                if (imported.nextId && Array.isArray(imported.tickets)) {
-                    imported.tickets.forEach(ticket => {
-                        const ticketId = ticket.id || `TK-${String(state.nextId).padStart(3, '0')}`;
-                        db.collection('tickets').doc(ticketId).set({
-                            id: ticketId,
-                            stage: ticket.stage || 'First Proof',
-                            book: ticket.book || '',
-                            chapter: ticket.chapter || '',
-                            issue: ticket.issue || '',
-                            images: Array.isArray(ticket.images) ? ticket.images : [],
-                            createdBy: ticket.createdBy || state.currentUsername,
-                            status: ticket.status || 'To Do',
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        }).catch(err => console.error('Import save error:', err));
-                        state.nextId += 1;
-                    });
-                    alert('Imported data was sent to Firebase.');
-                    return;
-                }
-
-                alert('Please ensure you are loading a valid exported structure config.');
-            } catch (err) {
-                alert('Please ensure you are loading a valid exported structure config.');
-            }
-        };
-
-        reader.readAsText(file);
-    }
-
-    function openLightbox(src) {
-        document.getElementById('lightboxTarget').src = src;
-        document.getElementById('imageLightbox').classList.add('active');
-    }
-
-    function closeLightbox() {
-        document.getElementById('imageLightbox').classList.remove('active');
-        document.getElementById('lightboxTarget').src = '';
-    }
-
-    window.onload = function() {
-        initUserIdentity();
-        listenForTickets();
-        renderTickets();
-    };
-</script>
+    $('newTicketButton').addEventListener('click', () => showForm(true)); $('cancelButton').addEventListener('click', () => showForm(false));
+    $('changeNameButton').addEventListener('click', changeName); $('issueForm').addEventListener('submit', createTicket); $('exportButton').addEventListener('click', exportCSV);
+    $('closeLightbox').addEventListener('click', () => $('lightbox').classList.remove('open'));
+    $('lightbox').addEventListener('click', event => { if (event.target === $('lightbox')) $('lightbox').classList.remove('open'); });
+    window.addEventListener('beforeunload', () => { if (unsubscribeTickets) unsubscribeTickets(); });
+    if (!currentUser) { const entered = prompt('Enter your name for the Created by field:'); currentUser = entered && entered.trim() ? entered.trim() : 'Team member'; }
+    setUser(currentUser); startSharedPortal();
+  </script>
 </body>
 </html>
