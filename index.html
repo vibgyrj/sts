@@ -132,7 +132,7 @@
 
     function startSharedPortal() {
       try {
-        if (!firebaseConfig.appId || firebaseConfig.appId === 'YOUR_WEB_APP_ID') throw new Error('Add your Firebase Web App ID in index.html before starting the portal.');
+        if (!firebaseConfig.appId || firebaseConfig.appId === '786606023414') throw new Error('Add your Firebase Web App ID in index.html before starting the portal.');
         firebase.initializeApp(firebaseConfig); db = firebase.firestore();
         firebase.auth().signInAnonymously().then(() => {
           setConnection('Connected · live sync', 'connected');
