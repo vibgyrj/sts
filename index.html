@@ -5,35 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Team Issue Tracker Portal</title>
   <style>
-    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e293b;background:#f8fafc;--blue:#2563eb;--border:#cbd5e1}*{box-sizing:border-box}body{margin:0;padding:24px}.container{max-width:1200px;margin:0 auto}header,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}header{margin-bottom:16px}h1,h2,p{margin-top:0}h1{margin-bottom:4px;font-size:28px}h2{margin-bottom:4px;font-size:18px}.subtle{color:#64748b;margin-bottom:0}button{border:0;border-radius:6px;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer}button:hover{background:#1d4ed8}button:disabled{opacity:.6;cursor:not-allowed}.outline{background:white;color:var(--blue);border:1px solid var(--blue)}.outline:hover{background:#eff6ff}.secondary{background:#64748b}.secondary:hover{background:#475569}.toolbar{flex-wrap:wrap}.toolbar-right{display:flex;align-items:center;gap:10px}.connection{color:#64748b;font-size:13px}.connection.connected{color:#15803d}.connection.error{color:#b91c1c}.user-badge{background:#e2e8f0;border-radius:6px;padding:8px 10px;font-weight:700}.card{background:white;border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:16px}.hidden{display:none!important}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-group{margin-bottom:14px}.form-group label{display:block;font-weight:700;margin-bottom:6px}.control{width:100%;border:1px solid var(--border);border-radius:6px;padding:10px;font:inherit}.control:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}textarea.control{min-height:110px;resize:vertical}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;color:#1e40af;padding:10px;margin:12px 0 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#f1f5f9;color:#475569}.description{white-space:pre-wrap;overflow-wrap:anywhere}.thumb{width:72px;height:72px;object-fit:cover;border-radius:4px;border:1px solid var(--border);margin:6px 6px 0 0;cursor:pointer}.status-select{border:1px solid var(--border);border-radius:6px;padding7px}.empty{text-align:center;color:#64748b;padding:32px!important}.lightbox{display:none;position:fixed;inset:0;background:rgba(15,23,42,.88);align-items:center;justify-content:center;z-index:1000}.lightbox.open{display:flex}.lightbox img{max-width:90vw;max-height:90vh}.lightbox>button{position:absolute;top:20px;right:20px;font-size:24px;padding:6px 12px}@media(max-width:700px){body{padding:12px}.form-grid{grid-template-columns:1fr}header{align-items:flex-start}.toolbar-right{width:100%;justify-content:flex-start}}
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e293b;background:#f8fafc;--blue:#2563eb;--border:#cbd5e1}*{box-sizing:border-box}body{margin:0;padding:24px}.container{max-width:1200px;margin:0 auto}header,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}header{margin-bottom:16px}h1,h2,p{margin-top:0}h1{margin-bottom:4px;font-size:28px}h2{margin-bottom:4px;font-size:18px}.subtle{color:#64748b;margin-bottom:0}button{border:0;border-radius:6px;background:var(--blue);color:white;padding:10px 14px;font-weight:700;cursor:pointer}button:hover{background:#1d4ed8}button:disabled{opacity:.6;cursor:not-allowed}.outline{background:white;color:var(--blue);border:1px solid var(--blue)}.outline:hover{background:#eff6ff}.secondary{background:#64748b}.secondary:hover{background:#475569}.toolbar{flex-wrap:wrap}.toolbar-right{display:flex;align-items:center;gap:10px}.connection{color:#64748b;font-size:13px}.connection.connected{color:#15803d}.connection.error{color:#b91c1c}.user-badge{background:#e2e8f0;border-radius:6px;padding:8px 10px;font-weight:700}.card{background:white;border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:16px}.hidden{display:none!important}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-group{margin-bottom:14px}.form-group label{display:block;font-weight:700;margin-bottom:6px}.control{width:100%;border:1px solid var(--border);border-radius:6px;padding:10px;font:inherit}.control:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}textarea.control{min-height:110px;resize:vertical}.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;color:#1e40af;padding:10px;margin:12px 0 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#f1f5f9;color:#475569}.description{white-space:pre-wrap;overflow-wrap:anywhere}.thumb{width:72px;height:72px;object-fit:cover;border-radius:4px;border:1px solid var(--border);margin:6px 6px 0 0;cursor:pointer}.status-select{border:1px solid var(--border);border-radius:6px;padding:7px}.empty{text-align:center;color:#64748b;padding:32px!important}.lightbox{display:none;position:fixed;inset:0;background:rgba(15,23,42,.88);align-items:center;justify-content:center;z-index:1000}.lightbox.open{display:flex}.lightbox img{max-width:90vw;max-height:90vh}.lightbox>button{position:absolute;top:20px;right:20px;font-size:24px;padding:6px 12px}@media(max-width:700px){body{padding:12px}.form-grid{grid-template-columns:1fr}header{align-items:flex-start}.toolbar-right{width:100%;justify-content:flex-start}}
   </style>
 </head>
 <body>
   <main class="container">
-    <header>
-      <div><h1>Team Issue Tracker Portal</h1><p class="subtle">Shared live ticket log for your team</p></div>
-      <button id="newTicketButton" type="button">＋ Create issue</button>
-    </header>
-    <section class="toolbar card" aria-label="Portal controls">
-      <h2>Portal controls</h2>
-      <button id="exportButton" class="outline" type="button">Export CSV</button>
-      <div class="toolbar-right"><span id="connection" class="connection">Connecting to shared portal…</span><span class="user-badge">👤 <span id="usernameDisplay">Loading…</span></span><button id="changeNameButton" class="secondary" type="button">Change name</button></div>
-    </section>
-    <section id="formCard" class="card hidden">
-      <div class="toolbar"><div><h2>Create a shared ticket</h2><p class="subtle">Tickets are visible to everyone with access to this portal.</p></div><button id="cancelButton" class="secondary" type="button">Cancel</button></div>
-      <form id="issueForm">
-        <div class="form-group"><label for="stage">Stage</label><select id="stage" class="control" required><option>First Proof</option><option>Revises</option><option>Finals</option></select></div>
+    <header><div><h1>Team Issue Tracker Portal</h1><p class="subtle">Shared live ticket log for your team</p></div><button id="newTicketButton" type="button">＋ Create issue</button></header>
+    <section class="toolbar card" aria-label="Portal controls"><h2>Portal controls</h2><button id="exportButton" class="outline" type="button">Export CSV</button><div class="toolbar-right"><span id="connection" class="connection">Connecting to shared portal…</span><span class="user-badge">👤 <span id="usernameDisplay">Loading…</span></span><button id="changeNameButton" class="secondary" type="button">Change name</button></div></section>
+    <section id="formCard" class="card hidden"><div class="toolbar"><div><h2>Create a shared ticket</h2><p class="subtle">Tickets are visible to everyone with access to this portal.</p></div><button id="cancelButton" class="secondary" type="button">Cancel</button></div>
+      <form id="issueForm"><div class="form-group"><label for="stage">Stage</label><select id="stage" class="control" required><option>First Proof</option><option>Revises</option><option>Finals</option></select></div>
         <div class="form-grid"><div class="form-group"><label for="book">Book</label><input id="book" class="control" maxlength="120" required placeholder="e.g. Science"></div><div class="form-group"><label for="chapter">Chapter</label><input id="chapter" class="control" maxlength="120" required placeholder="e.g. Chapter 3"></div></div>
         <div class="form-group"><label for="issue">Issue description</label><textarea id="issue" class="control" maxlength="5000" required placeholder="Describe the issue…"></textarea><label for="images">Screenshots (optional, up to 3)</label><input id="images" type="file" accept="image/*" multiple></div>
-        <div class="form-group"><label for="createdBy">Created by</label><input id="createdBy" class="control" maxlength="80" required></div>
-        <button id="submitButton" type="submit">Create ticket</button>
-      </form>
-      <p id="formMessage" class="notice hidden" role="status"></p>
+        <div class="form-group"><label for="createdBy">Created by</label><input id="createdBy" class="control" maxlength="80" required></div><button id="submitButton" type="submit">Create ticket</button>
+      </form><p id="formMessage" class="notice hidden" role="status"></p>
     </section>
-    <section class="card">
-      <div class="toolbar"><div><h2>Team tickets</h2><p class="subtle">Updates from other computers appear automatically.</p></div></div>
-      <div id="pageMessage" class="notice hidden" role="status"></div>
-      <div class="table-wrap"><table><thead><tr><th>Ticket ID</th><th>Stage</th><th>Book / Chapter</th><th>Issue</th><th>Created by</th><th>Status</th></tr></thead><tbody id="ticketBody"><tr><td colspan="6" class="empty">Loading tickets…</td></tr></tbody></table></div>
+    <section class="card"><div class="toolbar"><div><h2>Team tickets</h2><p class="subtle">Updates from other computers appear automatically.</p></div></div><div id="pageMessage" class="notice hidden" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>Ticket ID</th><th>Stage</th><th>Book / Chapter</th><th>Issue</th><th>Created by</th><th>Status</th></tr></thead><tbody id="ticketBody"><tr><td colspan="6" class="empty">Connecting to Firestore…</td></tr></tbody></table></div>
     </section>
   </main>
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><button id="closeLightbox" type="button" aria-label="Close">×</button><img id="lightboxImage" alt="Ticket screenshot"></div>
@@ -41,19 +28,13 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyAPGu3340OizGr1X3q9hO85K6Hb3ZhQcSo",
-      authDomain: "sts-git.firebaseapp.com",
-      projectId: "sts-git",
-      storageBucket: "sts-git.firebasestorage.app",
-      messagingSenderId: "786606023414",
-      appId: "1:786606023414:web:fd2f489d9a31da02a942d7"
-    };
+    const firebaseConfig = { apiKey: "AIzaSyAPGu3340OizGr1X3q9hO85K6Hb3ZhQcSo", authDomain: "sts-git.firebaseapp.com", projectId: "sts-git", storageBucket: "sts-git.firebasestorage.app", messagingSenderId: "786606023414", appId: "1:786606023414:web:fd2f489d9a31da02a942d7" };
     const $ = id => document.getElementById(id);
     let db;
     let currentUser = localStorage.getItem('teamTrackerUser') || '';
     let tickets = [];
     let unsubscribeTickets = null;
+    let firestoreWaitTimer = null;
     const validStatuses = ['To Do', 'In Progress', 'Done'];
 
     function setConnection(text, kind = '') { const el = $('connection'); el.textContent = text; el.className = `connection ${kind}`; }
@@ -80,8 +61,8 @@
       for (const ticket of tickets) {
         const row = body.insertRow();
         const id = row.insertCell(); id.textContent = ticket.id; id.style.fontWeight = '700'; id.style.color = 'var(--blue)';
-        row.insertCell().textContent = ticket.stage;
-        const location = row.insertCell(); location.textContent = `${ticket.book} / ${ticket.chapter}`;
+        row.insertCell().textContent = ticket.stage || '';
+        const location = row.insertCell(); location.textContent = `${ticket.book || ''} / ${ticket.chapter || ''}`;
         const desc = row.insertCell(); const text = document.createElement('div'); text.className = 'description'; text.textContent = ticket.issue || ''; desc.append(text);
         if (Array.isArray(ticket.images)) for (const src of ticket.images) { if (typeof src !== 'string' || !src.startsWith('data:image/')) continue; const img = document.createElement('img'); img.src = src; img.alt = 'Ticket screenshot'; img.className = 'thumb'; img.addEventListener('click', () => { $('lightboxImage').src = src; $('lightbox').classList.add('open'); }); desc.append(img); }
         row.insertCell().textContent = ticket.createdBy || 'Unknown';
@@ -94,7 +75,7 @@
     async function updateStatus(ticketId, status, select) {
       select.disabled = true;
       try { await db.collection('tickets').doc(ticketId).update({ status, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
-      catch (error) { console.error(error); setMessage('pageMessage', `Could not update ${ticketId}. Check Firestore rules and your connection.`); }
+      catch (error) { console.error(error); setMessage('pageMessage', `Could not update ${ticketId}: ${error.code || error.message}`); }
       finally { select.disabled = false; }
     }
 
@@ -105,13 +86,8 @@
         const selectedImages = [...$('images').files];
         if (selectedImages.length > 3) throw new Error('Choose no more than 3 screenshots per ticket.');
         const images = await Promise.all(selectedImages.map(compressImage));
-        const ref = await db.collection('tickets').add({
-          stage: $('stage').value, book: $('book').value.trim(), chapter: $('chapter').value.trim(),
-          issue: $('issue').value.trim(), images, createdBy: $('createdBy').value.trim() || 'Team member',
-          status: 'To Do', createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        $('issueForm').reset(); setUser(currentUser); showForm(false);
-        setMessage('pageMessage', `Ticket ${ref.id} created. It is now shared with the team.`);
+        const ref = await db.collection('tickets').add({ stage: $('stage').value, book: $('book').value.trim(), chapter: $('chapter').value.trim(), issue: $('issue').value.trim(), images, createdBy: $('createdBy').value.trim() || 'Team member', status: 'To Do', createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+        $('issueForm').reset(); setUser(currentUser); showForm(false); setMessage('pageMessage', `Ticket ${ref.id} created. It is now shared with the team.`);
       } catch (error) { console.error(error); setMessage('formMessage', error.message || 'Could not create ticket. Check the connection and Firestore rules.'); }
       finally { button.disabled = false; }
     }
@@ -129,19 +105,31 @@
       try {
         firebase.initializeApp(firebaseConfig); db = firebase.firestore();
         firebase.auth().signInAnonymously().then(() => {
-          setConnection('Connected · live sync', 'connected');
+          setConnection('Signed in · waiting for Firestore…');
+          firestoreWaitTimer = setTimeout(() => {
+            setConnection('Firestore is not responding', 'error');
+            setMessage('pageMessage', 'Anonymous sign-in succeeded, but the ticket query has not returned. Check Firestore Rules, network/ad blockers, and the browser console.');
+          }, 10000);
           unsubscribeTickets = db.collection('tickets').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+            clearTimeout(firestoreWaitTimer);
+            setConnection('Connected · live sync', 'connected');
+            $('pageMessage').classList.add('hidden');
             tickets = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })); renderTickets();
-          }, error => { console.error(error); setConnection('Sync unavailable', 'error'); setMessage('pageMessage', 'Live ticket sync failed. Check the Firestore rules and database configuration.'); });
-        }).catch(error => { console.error(error); setConnection('Sign-in unavailable', 'error'); setMessage('pageMessage', 'Enable Anonymous sign-in in Firebase Authentication, then reload the portal.'); });
-      } catch (error) { setConnection('Setup required', 'error'); setMessage('pageMessage', error.message); $('ticketBody').innerHTML = '<tr><td class="empty" colspan="6">Firebase setup is incomplete.</td></tr>'; }
+          }, error => {
+            clearTimeout(firestoreWaitTimer);
+            console.error('Firestore ticket listener error:', error);
+            setConnection('Firestore read failed', 'error');
+            setMessage('pageMessage', `Could not load tickets (${error.code || 'error'}): ${error.message || 'Check Firestore Rules and database configuration.'}`);
+          });
+        }).catch(error => { console.error('Firebase anonymous sign-in error:', error); setConnection('Sign-in unavailable', 'error'); setMessage('pageMessage', `Anonymous sign-in failed (${error.code || 'error'}). Enable Anonymous sign-in in Firebase Authentication.`); });
+      } catch (error) { console.error('Firebase setup error:', error); setConnection('Setup required', 'error'); setMessage('pageMessage', error.message); $('ticketBody').innerHTML = '<tr><td class="empty" colspan="6">Firebase setup is incomplete.</td></tr>'; }
     }
 
     $('newTicketButton').addEventListener('click', () => showForm(true)); $('cancelButton').addEventListener('click', () => showForm(false));
     $('changeNameButton').addEventListener('click', changeName); $('issueForm').addEventListener('submit', createTicket); $('exportButton').addEventListener('click', exportCSV);
     $('closeLightbox').addEventListener('click', () => $('lightbox').classList.remove('open'));
     $('lightbox').addEventListener('click', event => { if (event.target === $('lightbox')) $('lightbox').classList.remove('open'); });
-    window.addEventListener('beforeunload', () => { if (unsubscribeTickets) unsubscribeTickets(); });
+    window.addEventListener('beforeunload', () => { clearTimeout(firestoreWaitTimer); if (unsubscribeTickets) unsubscribeTickets(); });
     if (!currentUser) { const entered = prompt('Enter your name for the Created by field:'); currentUser = entered && entered.trim() ? entered.trim() : 'Team member'; }
     setUser(currentUser); startSharedPortal();
   </script>
